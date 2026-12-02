@@ -46,3 +46,20 @@ npm run build
 - Do not enable real-money activity until provider terms, payout routes, compliance and security controls are verified.
 
 See `.env.example` for placeholder server-side environment variable names. No secrets belong in this repository.
+
+## Authentication foundation
+
+The API now includes:
+- `POST /api/auth/register` — creates a regular user and an empty wallet.
+- `POST /api/auth/login` — verifies a password and issues an opaque, HTTP-only session cookie.
+- `GET /api/auth/me` — returns the authenticated user's basic profile.
+- `POST /api/auth/logout` — revokes the current session.
+- `GET /api/owner/summary` — owner/admin-only overview counts.
+
+Apply both SQL migrations in order before using the auth routes. Registration does not yet send verification email; the response explicitly marks verification as required. Do not treat an unverified account as eligible for offers or withdrawals.
+
+### One-time owner bootstrap
+
+Set `DATABASE_URL`, `OWNER_EMAIL`, and a strong `OWNER_PASSWORD` (12–72 characters) in a private server environment, then run `npm run create:owner` once. The command refuses to run if an owner/admin already exists. Remove the password environment variable after creation. Never commit credentials to GitHub.
+
+This is still a foundation, not production-ready authentication: add email verification, password reset, CSRF protection appropriate to the deployment, session cleanup/rotation, monitoring, and security tests before launch.
