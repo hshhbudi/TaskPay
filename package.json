@@ -9,7 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "dev:server": "tsx watch server/index.ts",
     "build:server": "tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck server/index.ts",
-    "start:server": "tsx server/index.ts"
+    "start:server": "tsx server/index.ts",
+    "create:owner": "tsx scripts/create-owner.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
