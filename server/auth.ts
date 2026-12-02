@@ -1,3 +1,4 @@
+/// <reference path="./types.d.ts" />
 import { Router, type Request, type Response, type NextFunction, type RequestHandler } from 'express';
 import bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'node:crypto';
