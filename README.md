@@ -8,6 +8,9 @@ TaskPay is an early-stage rewards platform prototype. The first commit establish
 - Arabic and English language switch
 - Preview pages for overview, tasks, wallet, withdrawals, referrals, profile and owner dashboard
 - Demo-only values; no real earnings, provider offers, wallet ledger, authentication, payouts or admin actions are connected
+- PostgreSQL foundation for users, wallets, provider events and withdrawal requests
+- Transactional wallet adjustment service with idempotency and append-only ledger protection
+- Minimal API health endpoint with security headers, CORS allowlist and rate limiting
 - No provider partnership or payment route is assumed to be approved
 
 ## Run locally
@@ -27,7 +30,7 @@ npm run build
 
 ## Planned implementation stages
 
-1. Backend foundation, database schema, authentication and role-based access.
+1. Complete authentication, email verification and role-based access.
 2. Immutable wallet ledger and transaction audit trail.
 3. Offer-provider adapters with signed server-to-server postbacks, idempotency, reversals and reconciliation.
 4. Country eligibility and provider-specific payout configuration.
