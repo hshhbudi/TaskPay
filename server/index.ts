@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import cookieParser from 'cookie-parser';
 import { createAuthRouter } from './auth.js';
+import { createOwnerRouter } from './owner.js';
 import { pool } from './db.js';
 
 const app = express();
@@ -28,6 +29,7 @@ app.use(cookieParser());
 app.use(rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false }));
 
 app.use('/api/auth', createAuthRouter(pool));
+app.use('/api/owner', createOwnerRouter(pool));
 
 app.get('/api/health', async (_req, res) => {
   let database: 'connected' | 'not_configured' | 'unavailable' = 'not_configured';
